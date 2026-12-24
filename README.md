@@ -3,7 +3,7 @@
 
 # BENCASITA
 
-[![Estado]()
+![Estado](https://img.shields.io/badge/Funcionando%20correctamente-brightgreen)
 [![](https://img.shields.io/badge/models-75-ff6b4a)](https://freeaixyz4all.vercel.app/api/v1/models)
 [![Auth](https://img.shields.io/badge/auth-none-ffb347)](https://freeaixyz4all.vercel.app)
 [![CORS](https://img.shields.io/badge/CORS-%2A%20open-2ea44f)](src/lib/api/cors.ts)
