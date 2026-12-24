@@ -70,3 +70,7 @@ Este repositorio sirve para registrar cambios, novedades, mejoras y nuevas ideas
 ## Futuro
 
 El objetivo es seguir desarrollando Bencasita, agregar nuevas funciones y conservar toda su información oficial.
+
+## Otros archivos
+
+- [Información de Benja](infomacion_de_benja.md)
