@@ -1,0 +1,79 @@
+
+name: Actualizar estado de Bencasita
+
+on:
+  workflow_dispatch:
+    inputs:
+      estado:
+        description: Estado de Bencasita
+        required: true
+        type: choice
+        options:
+          - Funcionando correctamente
+          - Hay un problema
+          - Sin comprobar
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Actualizar README
+        env:
+          ESTADO: ${{ inputs.estado }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from datetime import datetime
+          from pathlib import Path
+
+          estado = os.environ["ESTADO"]
+          fecha = datetime.now().strftime("%d/%m/%Y")
+          archivo = Path("README.md")
+          texto = archivo.read_text(encoding="utf-8")
+
+          color = {
+              "Funcionando correctamente": "brightgreen",
+              "Hay un problema": "red",
+              "Sin comprobar": "yellow"
+          }[estado]
+
+          texto = re.sub(
+              r"!\[Estado\]\([^\n]*\)",
+              f"![Estado](https://img.shields.io/badge/Estado-{estado.replace(' ', '%20')}-{color})",
+              texto,
+              count=1
+          )
+
+          seccion = (
+              "## Estado\n\n"
+              f"**Estado actual:** {estado}.\n\n"
+              f"**Última comprobación:** {fecha}.\n"
+          )
+
+          texto = re.sub(
+              r"## Estado\n.*?(?=\n## |\Z)",
+              seccion.rstrip(),
+              texto,
+              count=1,
+              flags=re.S
+          )
+
+          archivo.write_text(texto, encoding="utf-8")
+          PY
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet || (
+            git commit -m "Actualizar estado de Bencasita" &&
+            git push
+          )
