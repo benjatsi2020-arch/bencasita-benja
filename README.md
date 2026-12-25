@@ -39,8 +39,9 @@ Benja
 
 ## Estado
 
-En funcionamiento.
+**Estado actual:** Funcionando correctamente.
 
+**Última comprobación:** 25/12/2026.
 ## Historia
 
 Bencasita nació como una idea para crear un espacio propio, cómodo y tecnológico. Con el tiempo fue incorporando nuevas funciones, dispositivos y proyectos.
