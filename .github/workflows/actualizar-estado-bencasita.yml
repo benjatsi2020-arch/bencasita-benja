@@ -20,8 +20,10 @@ jobs:
   actualizar:
     runs-on: ubuntu-latest
     steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
+    - name: Descargar repositorio
+  uses: actions/checkout@v4
+  with:
+    ref: main
 
       - name: Actualizar README
         env:
