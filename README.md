@@ -3,7 +3,7 @@
 
 # BENCASITA
 
-![Estado](https://img.shields.io/badge/Estado-Funcionando%20correctamente-brightgreen)
+![Estado](https://img.shields.io/badge/Estado-Hay%20un%20problema-red)
 ![Versión](https://img.shields.io/badge/Versión-1.0-blue)
 ![Proyecto](https://img.shields.io/badge/Proyecto-Bencasita-purple)
 ![Desarrollador](https://img.shields.io/badge/Desarrollador-Benja-blue)
@@ -39,7 +39,7 @@ Benja
 
 ## Estado
 
-**Estado actual:** Funcionando correctamente.
+**Estado actual:** Hay un problema.
 
 **Última comprobación:** 25/12/2026.
 ## Historia
